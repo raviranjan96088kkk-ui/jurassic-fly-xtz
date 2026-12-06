@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jurassic Fly X is a free browser game. Flap your dino through volcanic jungles, collect golden eggs and unlock new dinos.">
+<title>Jurassic Fly X – Play Free in Your Browser</title>
+<style>
+:root{--bg:#0d0615;--panel:#1a0d26;--line:rgba(255,255,255,.12);--text:#f6ecd2;--mute:#c9b9a0;--gold:#ffc93c;--lava:#ff7a1a;--leaf:#5fd35a;--d:Impact,Haettenschweiler,"Arial Black",sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0615}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.6;
+ background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(255,122,26,.28),transparent),radial-gradient(ellipse 60% 40% at 100% 60%,rgba(95,211,90,.1),transparent)}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(13,6,21,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-family:var(--d);font-size:22px;letter-spacing:.04em;color:var(--gold);text-decoration:none}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-weight:700;font-size:14px}
+nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--gold)}
+.btn{display:inline-block;font:inherit;font-weight:900;border:0;cursor:pointer;text-decoration:none;color:#2a0f08;padding:14px 30px;border-radius:40px;
+ background:linear-gradient(#ffd45a,#ff8a1f 55%,#f0560f);box-shadow:0 4px 0 #a9400a,0 0 24px rgba(255,150,40,.5);letter-spacing:.05em;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a9400a}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--text);box-shadow:none;border:2px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:48px 0 40px}
+.hero h1{margin:0;font-family:var(--d);font-weight:400;line-height:.95;font-size:clamp(46px,9vw,92px);transform:rotate(-2deg);transform-origin:left}
+.hero h1 span{display:block;background:linear-gradient(#ffe27a,#ff8a1f 55%,#d63a10);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{display:block;font-style:normal;font-size:.7em;letter-spacing:.2em;color:var(--text);text-shadow:0 3px 0 #1d6b3a,0 6px 0 #0e3a22}
+.hero p{font-size:18px;color:var(--mute);max-width:46ch;margin:22px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.phone{justify-self:center;width:min(100%,340px);aspect-ratio:9/16;max-height:80vh;border-radius:34px;padding:10px;background:#000;border:2px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 60px rgba(255,122,26,.25);position:relative}
+.phone iframe{width:100%;height:100%;border:0;border-radius:26px;display:block;background:#000}
+.phone .x{display:none}
+.phone.full{position:fixed;inset:0;z-index:100;width:100%;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;padding:0;border:0}
+.phone.full iframe{border-radius:0}
+.phone.full .x{display:block;position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(20,8,30,.75);color:#fff;font-size:20px;cursor:pointer}
+body.lock{overflow:hidden}
+section{padding:56px 0}
+h2{font-family:var(--d);font-weight:400;font-size:clamp(30px,5vw,44px);color:var(--gold);margin:0 0 8px;text-shadow:0 3px 0 #7a2a08}
+.sub{color:var(--mute);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin:8px 0 6px;font-size:18px}.card p{margin:0;color:var(--mute);font-size:15px}
+.ic{font-size:30px}
+.dinos .card{text-align:center}
+.sw{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;border:4px solid rgba(255,255,255,.2)}
+.price{color:var(--gold);font-weight:800;font-size:14px}
+ol.steps{padding-left:20px;color:var(--mute);margin:0}ol.steps li{margin:8px 0}ol.steps b{color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800}details p{color:var(--mute);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--mute);font-size:14px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:28px}.phone{order:2}.two{grid-template-columns:1fr}nav ul{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="#top">JURASSIC FLY X</a>
+<ul><li><a href="#play">Play</a></li><li><a href="#how">How to play</a></li><li><a href="#dinos">Dinos</a></li><li><a href="#faq">FAQ</a></li></ul></div></nav>
+
+<main id="top">
+<div class="wrap hero" id="play">
+ <div>
+  <h1><span>JURASSIC</span><em>FLY X</em></h1>
+  <p>Tap to flap your dino through volcanic jungles, glowing canyons and bone-filled skies. Collect golden eggs, unlock new dinos and beat your best score. Free, no download.</p>
+  <div class="cta"><button class="btn" id="goFull">▶ PLAY FULLSCREEN</button><a class="btn ghost" href="#how">How to play</a></div>
+ </div>
+ <div class="phone" id="phone">
+  <button class="x" id="closeFull" aria-label="Exit fullscreen">✕</button>
+  <iframe id="game" title="Jurassic Fly X game" allow="fullscreen; autoplay" src="game.html"></iframe>
+ </div>
+</div>
+
+<section id="features"><div class="wrap">
+ <h2>Why you will love it</h2><p class="sub">Simple to learn, hard to put down.</p>
+ <div class="grid">
+  <div class="card"><div class="ic">👆</div><h3>One-tap controls</h3><p>Tap, click or press Space. Works on phones, tablets and desktops.</p></div>
+  <div class="card"><div class="ic">🌋</div><h3>3 changing worlds</h3><p>Fern Jungle, Ember Peaks and Twilight Canyon, with new obstacles in each.</p></div>
+  <div class="card"><div class="ic">🥚</div><h3>Golden eggs</h3><p>Collect eggs mid-flight and spend them to unlock new dinos.</p></div>
+  <div class="card"><div class="ic">🏆</div><h3>Awards</h3><p>Nine achievements to earn, each with bonus eggs. Progress saves automatically.</p></div>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap two">
+ <div><h2>How to play</h2><p class="sub">Learn it in ten seconds.</p>
+  <ol class="steps">
+   <li><b>Tap</b> the screen or press <b>Space</b> / <b>↑</b> to flap.</li>
+   <li><b>Fly through the gaps</b> between the pillars. Each gap passed is 1 point.</li>
+   <li><b>Grab eggs</b> floating in the gaps. Every 5 points also gives bonus eggs.</li>
+   <li><b>Do not touch</b> pillars or the lava ground.</li>
+   <li>Press <b>P</b> or <b>Esc</b> to pause.</li>
+  </ol></div>
+ <div class="card"><h3>Pro tips</h3><p>Small, steady taps beat panic taps. The game speeds up as your score climbs, so stay calm in the early pillars and build a rhythm.</p></div>
+</div></section>
+
+<section id="dinos" class="dinos"><div class="wrap">
+ <h2>Unlock your dino</h2><p class="sub">Spend eggs in the Dinos menu inside the game.</p>
+ <div class="grid">
+  <div class="card"><div class="sw" style="background:#6fcf4f"></div><h3>Mossy</h3><div class="price">Free</div></div>
+  <div class="card"><div class="sw" style="background:#ffd23f"></div><h3>Sunny</h3><div class="price">30 eggs</div></div>
+  <div class="card"><div class="sw" style="background:#ff6a3d"></div><h3>Ember</h3><div class="price">80 eggs</div></div>
+  <div class="card"><div class="sw" style="background:#6fd3ff"></div><h3>Frost</h3><div class="price">150 eggs</div></div>
+  <div class="card"><div class="sw" style="background:#8a6cff"></div><h3>Shadow</h3><div class="price">250 eggs</div></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <h2>FAQ</h2><p class="sub">Quick answers.</p>
+ <details><summary>Is it free?</summary><p>Yes. It runs right in your browser with no install and no sign-up.</p></details>
+ <details><summary>Is my progress saved?</summary><p>Your best score, eggs, dinos and awards are saved in this browser on this device. Clearing site data resets them.</p></details>
+ <details><summary>Can I play on my phone?</summary><p>Yes. Tap Play Fullscreen for the best experience.</p></details>
+ <details><summary>There is no sound.</summary><p>Check the Sound toggle on the game menu and your device volume. Browsers also require one tap before audio can play.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">Jurassic Fly X · Made for fun · Tap, flap, repeat.</div></footer>
+
+<script>
+(function(){
+var phone=document.getElementById('phone'),frame=document.getElementById('game');
+function setFull(on){phone.classList.toggle('full',on);document.body.classList.toggle('lock',on);try{frame.focus()}catch(e){}}
+document.getElementById('goFull').addEventListener('click',function(){setFull(true)});
+document.getElementById('closeFull').addEventListener('click',function(){setFull(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&phone.classList.contains('full'))setFull(false)});
+frame.addEventListener('load',function(){try{frame.contentWindow.focus()}catch(e){}});
+phone.addEventListener('pointerdown',function(){try{frame.contentWindow.focus()}catch(e){}});
+})();
+</script>
+</body>
+</html>
